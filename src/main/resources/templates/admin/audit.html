@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+    </style>
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; }
+    </style>
+    </head>
+<body>
+<div class="app-shell">
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div><div class="sidebar-brand-name">SIGPROD</div><div class="sidebar-brand-sub">TechSoft Solutions</div></div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a th:href="@{/projects}" class="sidebar-link"><i class="bi bi-folder2-open"></i> Proyectos</a>
+        <div class="sidebar-section-label">Desarrollo</div>
+        <a th:href="@{/tasks}" class="sidebar-link"><i class="bi bi-kanban"></i> Tablero de Tareas</a>
+        <div class="sidebar-section-label">Administración</div>
+        <a th:href="@{/admin}" class="sidebar-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
+        <a th:href="@{/admin/users}" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
+        <a th:href="@{/admin/audit}" class="sidebar-link active"><i class="bi bi-shield-check"></i> Auditoría</a>
+    </div>
+</nav>
+<div class="main-content">
+    <div class="topbar">
+        <div>
+            <div class="topbar-title"><i class="bi bi-shield-check"></i> Auditoría del Sistema</div>
+            <div class="topbar-subtitle">Ultimos eventos registrados</div>
+        </div>
+        <div class="topbar-right">
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="topbar-logout" title="Salir"><i class="bi bi-box-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-semibold">
+                    Ultimos Eventos del Sistema
+                    <span class="badge bg-primary ms-2" th:text="${logs != null ? #lists.size(logs) : 0}">0</span>
+                </span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0" style="background: rgba(10, 14, 39, 0.6) !important;">
+                        <thead style="background: linear-gradient(90deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 127, 0.05)) !important;">
+                            <tr>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Fecha</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Usuario</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Nombre</th>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Acción</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Entidad</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">ID Entidad</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody style="background: rgba(10, 14, 39, 0.4) !important;">
+                            <tr th:each="log : ${logs}">
+                                <td class="small text-muted text-nowrap"
+                                    th:text="${#temporals.format(log.fecha, 'dd/MM/yyyy HH:mm')}">--</td>
+                                <td class="small" th:text="${log.usuarioEmail}">email</td>
+                                <td class="small" th:text="${log.usuarioNombre}">Nombre</td>
+                                <td>
+                                    <span class="badge"
+                                        th:classappend="${log.accion != null and #strings.startsWith(log.accion, 'CREATE') ? 'badge-green' : (log.accion != null and #strings.startsWith(log.accion, 'UPDATE') ? 'badge-yellow' : (log.accion != null and #strings.startsWith(log.accion, 'DELETE') ? 'badge-red' : 'badge-gray'))}"
+                                          th:text="${log.accion}">ACCION</span>
+                                </td>
+                                <td class="small fw-semibold" th:text="${log.entidad}">Entidad</td>
+                                <td class="small text-muted" style="max-width:100px;overflow:hidden;text-overflow:ellipsis;"
+                                    th:text="${log.entidadId}">id</td>
+                                <td class="small text-muted" th:text="${log.descripcion}">descripción</td>
+                            </tr>
+                            <tr th:if="${logs == null or #lists.isEmpty(logs)}">
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    <i class="bi bi-shield" style="font-size:2rem;"></i>
+                                    <p class="mt-2 mb-0">Sin registros de auditoría</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 127, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .neon-register-container {
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+
+        .neon-card {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 0, 127, 0.3);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 127, 0.2),
+                0 0 60px rgba(0, 255, 255, 0.1),
+                inset 0 0 30px rgba(255, 0, 127, 0.05);
+            position: relative;
+            animation: neonPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(255, 0, 127, 0.2),
+                    0 0 60px rgba(0, 255, 255, 0.1),
+                    inset 0 0 30px rgba(255, 0, 127, 0.05);
+            }
+            50% {
+                box-shadow: 
+                    0 0 40px rgba(255, 0, 127, 0.3),
+                    0 0 80px rgba(0, 255, 255, 0.15),
+                    inset 0 0 40px rgba(255, 0, 127, 0.1);
+            }
+        }
+
+        .neon-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .neon-icon {
+            font-size: 48px;
+            background: linear-gradient(135deg, #ff007f, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.5));
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .neon-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff007f, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.3));
+        }
+
+        .neon-subtitle {
+            color: rgba(0, 255, 255, 0.6);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .neon-alert {
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border-left: 4px solid;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left-color: #ff007f;
+            color: #ff99c8;
+        }
+
+        .neon-form-group {
+            margin-bottom: 15px;
+        }
+
+        .neon-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(0, 255, 255, 0.8);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .neon-input {
+            width: 100%;
+            padding: 11px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .neon-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .neon-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .neon-input.is-invalid {
+            border-color: #ff007f;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+        }
+
+        .invalid-feedback {
+            color: #ff99c8;
+            font-size: 11px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .neon-button {
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ff007f, #ff4499);
+            border: 2px solid rgba(255, 0, 127, 0.5);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .neon-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 30px rgba(255, 0, 127, 0.5);
+            border-color: rgba(255, 0, 127, 0.8);
+        }
+
+        .neon-button:hover::before {
+            left: 100%;
+        }
+
+        .neon-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .neon-footer a {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .neon-footer a:hover {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .row-cols-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .neon-card {
+                padding: 35px 20px;
+            }
+
+            .neon-title {
+                font-size: 22px;
+            }
+
+            .row-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="neon-register-container">
+    <div class="neon-card">
+        <!-- Header -->
+        <div class="neon-header">
+            <div class="neon-icon">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <div class="neon-title">Crear Cuenta</div>
+            <div class="neon-subtitle">SIGPROD - TechSoft Solutions S.A.S.</div>
+        </div>
+
+        <!-- Alert -->
+        <div th:if="${errorMsg}" class="neon-alert">
+            <i class="bi bi-exclamation-triangle-fill"></i><span th:text="${errorMsg}"></span>
+        </div>
+
+        <!-- Form -->
+        <form th:action="@{/register}" th:object="${userDto}" method="post" novalidate>
+            <div class="row-cols-2">
+                <div class="neon-form-group">
+                    <label class="neon-label">Nombre *</label>
+                    <input type="text" th:field="*{nombre}" class="neon-input"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                           placeholder="Juan">
+                    <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                </div>
+                <div class="neon-form-group">
+                    <label class="neon-label">Apellido *</label>
+                    <input type="text" th:field="*{apellido}" class="neon-input"
+                           th:classappend="${#fields.hasErrors('apellido')} ? 'is-invalid'"
+                           placeholder="Pérez">
+                    <div class="invalid-feedback" th:errors="*{apellido}"></div>
+                </div>
+            </div>
+
+            <div class="neon-form-group">
+                <label class="neon-label">Correo Electrónico *</label>
+                <input type="email" th:field="*{correo}" class="neon-input"
+                       th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'"
+                       placeholder="usuario@empresa.com">
+                <div class="invalid-feedback" th:errors="*{correo}"></div>
+            </div>
+
+            <div class="neon-form-group">
+                <label class="neon-label">Contraseña * <span style="color: rgba(0, 255, 255, 0.5);">(mínimo 6 caracteres)</span></label>
+                <input type="password" th:field="*{password}" class="neon-input"
+                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                       placeholder="••••••••">
+                <div class="invalid-feedback" th:errors="*{password}"></div>
+            </div>
+
+            <div class="row-cols-2">
+                <div class="neon-form-group">
+                    <label class="neon-label">Teléfono</label>
+                    <input type="text" th:field="*{telefono}" class="neon-input" placeholder="3001234567">
+                </div>
+                <div class="neon-form-group">
+                    <label class="neon-label">Rol *</label>
+                    <select th:field="*{rol}" class="neon-input"
+                            th:classappend="${#fields.hasErrors('rol')} ? 'is-invalid'"
+                            style="background: rgba(255, 255, 255, 0.05); padding: 11px 14px;">
+                        <option value="">- Seleccionar Rol -</option>
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r.displayName}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{rol}"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="neon-button">
+                <i class="bi bi-person-check me-2"></i>Crear Cuenta
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="neon-footer">
+            ¿Ya tiene cuenta? <a th:href="@{/login}">Iniciar Sesión</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

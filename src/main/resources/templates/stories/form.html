@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de Usuario | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+    </style>
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; }
+    </style>
+    </head>
+<body>
+<div class="app-shell">
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div><div class="sidebar-brand-name">SIGPROD</div><div class="sidebar-brand-sub">TechSoft Solutions</div></div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a th:href="@{/projects}" class="sidebar-link"><i class="bi bi-folder2-open"></i> Proyectos</a>
+        <div class="sidebar-section-label">Producto</div>
+        <a th:href="@{/stories}" class="sidebar-link active"><i class="bi bi-journal-bookmark"></i> Historias de Usuario</a>
+    </div>
+</nav>
+<div class="main-content">
+    <div class="topbar">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a th:href="@{/stories}">Historias</a></li>
+                <li class="breadcrumb-item active" th:text="${editMode ? 'Editar Historia' : 'Nueva Historia'}">Formulario</li>
+            </ol>
+        </nav>
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button type="submit" class="topbar-logout" title="Salir"><i class="bi bi-box-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <div class="content-area">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-journal-plus me-2 text-primary"></i>
+                            <span th:text="${editMode ? 'Editar Historia de Usuario' : 'Nueva Historia de Usuario'}">Historia</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${editMode ? '/stories/' + storyId + '/edit' : '/stories/new'}"
+                              th:object="${story}" method="post">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Título *</label>
+                                    <input type="text" th:field="*{titulo}" class="form-control"
+                                           placeholder="Ej: Registro de usuario en la plataforma" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Narrativa (formato "Como... quiero... para...")</label>
+                                    <div class="row g-2">
+                                        <div class="col-12">
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light">Como</span>
+                                                <input type="text" th:field="*{comoRol}" class="form-control" placeholder="tipo de usuario">
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light">Quiero</span>
+                                                <input type="text" th:field="*{quiero}" class="form-control" placeholder="realizar una acción">
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light">Para</span>
+                                                <input type="text" th:field="*{para}" class="form-control" placeholder="obtener un beneficio">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Prioridad MoSCoW</label>
+                                    <select th:field="*{prioridadMoscow}" class="form-select">
+                                        <option th:each="m : ${moscowValues}" th:value="${m}" th:text="${m.displayName}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Estado</label>
+                                    <select th:field="*{estado}" class="form-select">
+                                        <option th:each="s : ${storyStatuses}" th:value="${s}" th:text="${s.displayName}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Estimación (Puntos)</label>
+                                    <input type="number" th:field="*{estimacionPuntos}" class="form-control" min="0" max="100">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Valor de Negocio (1-10)</label>
+                                    <input type="number" th:field="*{valorNegocio}" class="form-control" min="1" max="10">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Proyecto</label>
+                                    <select th:field="*{proyectoId}" class="form-select">
+                                        <option value="">-- Sin proyecto --</option>
+                                        <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.nombre}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Criterios de Aceptación</label>
+                                    <textarea th:field="*{criteriosAceptacion}" class="form-control" rows="3"
+                                              placeholder="Dado que... cuando... entonces...&#10;Dado que... cuando... entonces..."></textarea>
+                                </div>
+                                <div class="col-12 d-flex gap-2 justify-content-end">
+                                    <a th:href="@{/stories}" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Cancelar</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save me-1"></i>
+                                        <span th:text="${editMode ? 'Guardar Cambios' : 'Crear Historia'}">Guardar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+

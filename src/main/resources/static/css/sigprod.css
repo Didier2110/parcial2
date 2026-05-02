@@ -1,0 +1,294 @@
+﻿/* ============================================================
+  SIGPROD - Core Styles (Neon Theme Compatible)
+  Base utilities only - All visual styling in neon-theme.css
+  ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Base Reset */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+/* Layout Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width, 260px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  padding: 1.75rem 2rem;
+  flex: 1;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin: 0;
+}
+
+.page-header-sub {
+  font-size: .8rem;
+  margin-top: .2rem;
+}
+
+/* Cards Animation */
+.card {
+  animation: cardEnter .4s ease both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Interactive card */
+.card-hover {
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+}
+
+/* Metric Card */
+.metric-card {
+  border: none !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.metric-card-inner {
+  padding: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.metric-label {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  opacity: .8;
+  margin-bottom: .35rem;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.metric-sub {
+  font-size: .75rem;
+  opacity: .7;
+  margin-top: .3rem;
+}
+
+.metric-icon-bg {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  font-size: 5rem;
+  opacity: .1;
+  z-index: 0;
+  line-height: 1;
+}
+
+/* Table Utilities */
+.table {
+  font-size: .825rem;
+}
+
+.table thead th {
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  padding: .75rem 1rem;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background .12s;
+}
+
+.table tbody tr:last-child { 
+  border-bottom: none; 
+}
+
+.table td {
+  padding: .85rem 1rem;
+  vertical-align: middle;
+}
+
+/* Badge Utilities */
+.badge {
+  font-size: .65rem;
+  font-weight: 600;
+  padding: .28em .65em;
+  border-radius: 6px;
+  letter-spacing: .3px;
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.badge-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Kanban Board */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.kanban-col {
+  border-radius: 12px;
+  padding: .75rem;
+  min-height: 200px;
+}
+
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .6rem;
+  padding: 0 .25rem;
+}
+
+.kanban-col-title {
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.kanban-count {
+  font-size: .65rem;
+  font-weight: 700;
+  padding: .15em .5em;
+  border-radius: 20px;
+  border: 1px solid;
+}
+
+.task-card {
+  border-radius: 8px;
+  padding: .65rem .8rem;
+  margin-bottom: .5rem;
+  font-size: .78rem;
+  cursor: default;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+}
+
+.task-card:last-child { 
+  margin-bottom: 0; 
+}
+
+.task-title { 
+  font-weight: 600; 
+  margin-bottom: .3rem; 
+  line-height: 1.35; 
+}
+
+.task-meta { 
+  font-size: .7rem; 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: .3rem; 
+  align-items: center; 
+  margin-bottom: .4rem; 
+}
+
+.task-assignee { 
+  font-size: .7rem; 
+  display: flex; 
+  align-items: center; 
+  gap: .25rem; 
+  margin-bottom: .4rem; 
+}
+
+.task-actions { 
+  display: flex; 
+  gap: .3rem; 
+  align-items: center; 
+}
+
+.task-select { 
+  font-size: .7rem; 
+  height: 24px; 
+  padding: 0 .4rem; 
+  border-radius: 6px; 
+}
+
+.kanban-empty { 
+  text-align: center; 
+  font-size: .75rem; 
+  padding: 1.5rem 0; 
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px !important;
+  }
+  
+  .card {
+    border-radius: 12px !important;
+  }
+  
+  .btn {
+    font-size: 0.85rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    transform: translateX(-100%) !important;
+  }
+  
+  .card {
+    margin-bottom: 1rem !important;
+  }
+}

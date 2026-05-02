@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .sidebar-footer { border-top: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-user-name { color: #ffffff !important; }
+        .sidebar-user-role { color: #00ffff !important; }
+        .sidebar-avatar { background: linear-gradient(135deg, #ff007f, #00ffff) !important; color: #ffffff !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; box-shadow: 0 0 20px rgba(0, 255, 255, 0.1) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .topbar-user-name { color: #ffffff !important; }
+        .topbar-user-role { color: #00ffff !important; }
+        .topbar-avatar { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .topbar-logout { background: transparent !important; color: #ff007f !important; border: none !important; cursor: pointer !important; }
+        .topbar-logout:hover { color: #00ffff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; backdrop-filter: blur(10px) !important; box-shadow: 0 0 20px rgba(255, 0, 127, 0.1) !important; color: #ffffff !important; }
+        .card:hover { border-color: rgba(0, 255, 255, 0.4) !important; box-shadow: 0 0 30px rgba(0, 255, 255, 0.15) !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; font-weight: 700 !important; text-transform: uppercase !important; }
+        .card-body { color: rgba(255, 255, 255, 0.8) !important; }
+        .card-title { color: #ffffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; backdrop-filter: blur(10px) !important; }
+        .alert-success { border-color: rgba(0, 255, 136, 0.3) !important; background: rgba(0, 255, 136, 0.05) !important; }
+        .alert-danger { border-color: rgba(255, 0, 127, 0.3) !important; background: rgba(255, 0, 127, 0.05) !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; color: #ffffff !important; }
+        .badge-green { background: linear-gradient(135deg, #00ff88, #00dd66) !important; color: #000000 !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; color: #ffffff !important; box-shadow: 0 0 20px rgba(255, 0, 127, 0.3) !important; }
+        .btn-primary:hover { background: linear-gradient(135deg, #ff1a8f, #ff5599) !important; box-shadow: 0 0 30px rgba(255, 0, 127, 0.5) !important; }
+        .btn-outline-secondary { border: 2px solid rgba(0, 255, 255, 0.3) !important; color: #00ffff !important; }
+        .btn-outline-secondary:hover { background: rgba(0, 255, 255, 0.1) !important; border-color: rgba(0, 255, 255, 0.6) !important; }
+        .table { color: #ffffff !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .table tbody td { border-bottom: 1px solid rgba(0, 255, 255, 0.1) !important; }
+        .page-header-title { color: #ffffff !important; }
+        .page-header-sub { color: #a8d5ff !important; }
+        .text-muted { color: #a8d5ff !important; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #a8d5ff !important; }
+        .empty-state-icon { font-size: 48px; color: #00ffff !important; }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div>
+                <div class="sidebar-brand-name">SIGPROD</div>
+                <div class="sidebar-brand-sub">TechSoft Solutions</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a th:href="@{/projects}" class="sidebar-link"><i class="bi bi-folder2-open"></i> Proyectos</a>
+
+        <div sec:authorize="hasAnyRole('ADMIN','PRODUCT_OWNER','PROJECT_MANAGER')">
+            <div class="sidebar-section-label">Producto</div>
+            <a th:href="@{/stories}" class="sidebar-link"><i class="bi bi-journal-bookmark"></i> Historias de Usuario</a>
+        </div>
+
+        <div sec:authorize="hasAnyRole('ADMIN','ANALYST','PROJECT_MANAGER')">
+            <div class="sidebar-section-label">Análisis</div>
+            <a th:href="@{/requirements}" class="sidebar-link"><i class="bi bi-clipboard-check"></i> Requisitos</a>
+        </div>
+
+        <div sec:authorize="hasAnyRole('ADMIN','PROJECT_MANAGER','FRONTEND_DEV','BACKEND_DEV','QA_ENGINEER','DEVOPS_ENGINEER')">
+            <div class="sidebar-section-label">Desarrollo</div>
+            <a th:href="@{/tasks}" class="sidebar-link"><i class="bi bi-kanban"></i> Tablero de Tareas</a>
+        </div>
+
+        <div sec:authorize="hasRole('ADMIN')">
+            <div class="sidebar-section-label">Administración</div>
+            <a th:href="@{/admin}" class="sidebar-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
+            <a th:href="@{/admin/users}" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
+            <a th:href="@{/admin/audit}" class="sidebar-link"><i class="bi bi-shield-check"></i> Auditoría</a>
+        </div>
+    </div>
+
+    <div class="sidebar-footer" th:if="${currentUser != null}">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar"
+                 th:text="${#strings.toUpperCase(#strings.substring(currentUser.nombre,0,1))}">U</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name" th:text="${currentUser.nombreCompleto}">Usuario</div>
+                <div class="sidebar-user-role" th:text="${currentUser.rol.displayName}">Rol</div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+        <div>
+            <div class="topbar-title"><i class="bi bi-speedometer2"></i> Dashboard Ejecutivo</div>
+            <div class="topbar-subtitle">Resumen operativo del sistema</div>
+        </div>
+        <div class="topbar-right">
+            <div th:if="${currentUser != null}">
+                <div class="topbar-user-name" th:text="${currentUser.nombreCompleto}">Usuario</div>
+                <div class="topbar-user-role" th:text="${currentUser.rol.displayName}">Rol</div>
+            </div>
+            <div class="topbar-avatar"
+                 th:if="${currentUser != null}"
+                 th:text="${#strings.toUpperCase(#strings.substring(currentUser.nombre,0,1))}">U</div>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="topbar-logout" title="Cerrar sesión">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page -->
+    <div class="content-area">
+        <div th:if="${successMsg}" class="alert alert-success mb-4" th:text="${successMsg}"></div>
+        <div th:if="${errorMsg}"   class="alert alert-danger  mb-4" th:text="${errorMsg}"></div>
+
+        <!-- Page header -->
+        <div class="page-header d-flex align-items-center justify-content-between">
+            <div>
+                <h1 class="page-header-title">Bienvenido</h1>
+                <p class="page-header-sub" th:if="${currentUser != null}"
+                   th:text="${currentUser.nombreCompleto + '  ·  ' + currentUser.rol.displayName}"></p>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/projects}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-folder2-open me-1"></i>Proyectos
+                </a>
+                <a th:href="@{/tasks}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-kanban me-1"></i>Tareas
+                </a>
+            </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="card metric-card" style="background:linear-gradient(135deg,#c864ff,#a833ff);color:#fff;border:2px solid rgba(200,100,255,0.4);box-shadow:0 0 20px rgba(200,100,255,0.3);">
+                    <div class="metric-card-inner">
+                        <div class="metric-label">Proyectos</div>
+                        <div class="metric-value" th:text="${totalProyectos}">0</div>
+                        <div class="metric-sub">registrados</div>
+                    </div>
+                    <i class="bi bi-folder2-open metric-icon-bg text-white"></i>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="card metric-card" style="background:linear-gradient(135deg,#00ff88,#00dd66);color:#000;border:2px solid rgba(0,255,136,0.4);box-shadow:0 0 20px rgba(0,255,136,0.3);">
+                    <div class="metric-card-inner">
+                        <div class="metric-label">Usuarios</div>
+                        <div class="metric-value" th:text="${totalUsuarios}">0</div>
+                        <div class="metric-sub">en el sistema</div>
+                    </div>
+                    <i class="bi bi-people metric-icon-bg text-white"></i>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3" sec:authorize="hasAnyRole('ADMIN','PRODUCT_OWNER','PROJECT_MANAGER')">
+                <div class="card metric-card" style="background:linear-gradient(135deg,#ff007f,#ff4499);color:#fff;border:2px solid rgba(255,0,127,0.4);box-shadow:0 0 20px rgba(255,0,127,0.3);">
+                    <div class="metric-card-inner">
+                        <div class="metric-label">Historias</div>
+                        <div class="metric-value" th:text="${totalHistorias}">0</div>
+                        <div class="metric-sub">de usuario</div>
+                    </div>
+                    <i class="bi bi-journal-bookmark metric-icon-bg text-white"></i>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3" sec:authorize="hasAnyRole('ADMIN','ANALYST')">
+                <div class="card metric-card" style="background:linear-gradient(135deg,#ff1a8f,#ff5599);color:#fff;border:2px solid rgba(255,0,127,0.4);box-shadow:0 0 20px rgba(255,0,127,0.3);">
+                    <div class="metric-card-inner">
+                        <div class="metric-label">Requisitos</div>
+                        <div class="metric-value" th:text="${totalRequisitos}">0</div>
+                        <div class="metric-sub">documentados</div>
+                    </div>
+                    <i class="bi bi-clipboard-check metric-icon-bg text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="row g-4">
+            <!-- Mis Proyectos -->
+            <div class="col-xl-6" th:if="${myProjects != null}">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-folder2-open me-2 text-accent"></i>Mis Proyectos</span>
+                        <a th:href="@{/projects}" class="btn btn-ghost btn-sm text-accent" style="font-size:.73rem;">Ver todos <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div th:if="${#lists.isEmpty(myProjects)}" class="empty-state">
+                        <i class="bi bi-folder-x empty-state-icon"></i>
+                        <div class="empty-state-title">Sin proyectos</div>
+                    </div>
+                    <div th:each="project : ${myProjects}" class="d-flex align-items-center gap-3 px-4 py-3"
+                         style="border-bottom:1px solid var(--border);">
+                        <div class="avatar" style="background:var(--accent-light);">
+                            <i class="bi bi-folder2-open text-accent"></i>
+                        </div>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-semibold" style="font-size:.825rem;" th:text="${project.nombre}">Proyecto</div>
+                            <div style="font-size:.73rem;color:var(--text-secondary);" th:text="${project.cliente}">Cliente</div>
+                        </div>
+                        <span class="badge badge-green" th:text="${project.estado.displayName}">Estado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mis Tareas -->
+            <div class="col-xl-6" th:if="${myTasks != null}">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-kanban me-2 text-accent"></i>Mis Tareas</span>
+                        <a th:href="@{/tasks}" class="btn btn-ghost btn-sm text-accent" style="font-size:.73rem;">Ver tablero <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div th:if="${#lists.isEmpty(myTasks)}" class="empty-state">
+                        <i class="bi bi-inbox empty-state-icon"></i>
+                        <div class="empty-state-title">Sin tareas asignadas</div>
+                    </div>
+                    <div th:each="task : ${myTasks}" class="d-flex align-items-center gap-3 px-4 py-3"
+                         style="border-bottom:1px solid var(--border);">
+                        <div class="avatar" style="background:var(--blue-light);">
+                            <i class="bi bi-kanban" style="color:var(--blue);"></i>
+                        </div>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-semibold" style="font-size:.825rem;" th:text="${task.titulo}">Tarea</div>
+                            <div style="font-size:.73rem;color:var(--text-secondary);" th:text="${task.tipo.displayName}">Tipo</div>
+                        </div>
+                        <span class="badge badge-blue" th:text="${task.estado.displayName}">Estado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historias Pendientes de Aceptación -->
+            <div class="col-xl-6" th:if="${pendingAcceptance != null and !#lists.isEmpty(pendingAcceptance)}">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-hourglass-split me-2" style="color:var(--yellow);"></i>Pendientes de Aceptación</span>
+                        <span class="badge badge-yellow" th:text="${#lists.size(pendingAcceptance)}">0</span>
+                    </div>
+                    <div th:each="story : ${pendingAcceptance}" class="d-flex align-items-start gap-3 px-4 py-3"
+                         style="border-bottom:1px solid var(--border);">
+                        <div class="avatar avatar-sm" style="background:var(--yellow-light);margin-top:.15rem;">
+                            <i class="bi bi-journal-text" style="color:var(--yellow);"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold" style="font-size:.825rem;" th:text="${story.titulo}">Historia</div>
+                            <div style="font-size:.73rem;color:var(--text-secondary);" th:text="${story.narrativaCompleta}">Narrativa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requisitos -->
+            <div class="col-xl-6" th:if="${requirements != null and !#lists.isEmpty(requirements)}"
+                 sec:authorize="hasAnyRole('ADMIN','ANALYST','PROJECT_MANAGER')">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-clipboard-check me-2" style="color:var(--purple);"></i>Requisitos</span>
+                        <a th:href="@{/requirements}" class="btn btn-ghost btn-sm text-accent" style="font-size:.73rem;">Ver todos <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div th:each="req : ${requirements}" class="d-flex align-items-center gap-3 px-4 py-3"
+                         style="border-bottom:1px solid var(--border);">
+                        <div class="avatar avatar-sm" style="background:var(--purple-light);">
+                            <i class="bi bi-clipboard-check" style="color:var(--purple);"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold" style="font-size:.825rem;">
+                                <span class="badge badge-gray me-1" th:text="${req.codigo}">REQ</span>
+                                <span th:text="${req.nombre}">Nombre</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-purple" th:text="${req.estado.displayName}">Estado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyectos Recientes -->
+            <div class="col-xl-6" th:if="${recentProjects != null and !#lists.isEmpty(recentProjects)}">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-clock-history me-2" style="color:var(--orange);"></i>Proyectos Recientes</span>
+                    </div>
+                    <div th:each="p : ${recentProjects}" class="d-flex align-items-center gap-3 px-4 py-3"
+                         style="border-bottom:1px solid var(--border);">
+                        <div class="avatar" style="background:var(--orange-light);">
+                            <i class="bi bi-folder2" style="color:var(--orange);"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold" style="font-size:.825rem;" th:text="${p.nombre}">Proyecto</div>
+                        </div>
+                        <span class="badge badge-green" th:text="${p.estado.displayName}">Estado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usuarios del Sistema -->
+            <div class="col-xl-6" th:if="${allUsers != null}" sec:authorize="hasRole('ADMIN')">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <span><i class="bi bi-people me-2 text-accent"></i>Usuarios del Sistema</span>
+                        <a th:href="@{/admin/users}" class="btn btn-ghost btn-sm text-accent" style="font-size:.73rem;">Gestionar <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <th:block th:each="user, stat : ${allUsers}">
+                        <div th:if="${stat.index < 6}" class="d-flex align-items-center gap-3 px-4 py-3"
+                             style="border-bottom:1px solid var(--border);">
+                            <div class="avatar"
+                                 th:text="${#strings.toUpperCase(#strings.substring(user.nombre,0,1))}">U</div>
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold" style="font-size:.825rem;" th:text="${user.nombreCompleto}">Usuario</div>
+                                <div style="font-size:.73rem;color:var(--text-secondary);" th:text="${user.correo}">correo</div>
+                            </div>
+                            <span class="badge badge-gray" th:text="${user.rol.displayName}">Rol</span>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div><!-- /content-area -->
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
