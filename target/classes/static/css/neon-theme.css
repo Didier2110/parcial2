@@ -1,0 +1,925 @@
+/* ============================================
+   NEON THEME - Global Styles for SIGPROD
+   ============================================ */
+
+:root {
+    --neon-pink: #ff007f !important;
+    --neon-cyan: #00ffff !important;
+    --neon-purple: #c864ff !important;
+    --neon-green: #00ff88 !important;
+    --neon-orange: #ff6600 !important;
+    --neon-yellow: #ffcc00 !important;
+    --dark-bg: #0a0e27 !important;
+    --dark-card: rgba(10, 14, 39, 0.8) !important;
+    --border-color: rgba(0, 255, 255, 0.2) !important;
+    --text-primary: #ffffff !important;
+    --text-secondary: rgba(255, 255, 255, 0.6) !important;
+    
+    /* Overrides */
+    --sidebar-bg: #1a1a3e !important;
+    --sidebar-hover: rgba(0, 255, 255, 0.1) !important;
+    --sidebar-active: rgba(255, 0, 127, 0.2) !important;
+    --sidebar-text: rgba(0, 255, 255, 0.6) !important;
+    --body-bg: #0a0e27 !important;
+    --surface: rgba(10, 14, 39, 0.8) !important;
+    --border: rgba(0, 255, 255, 0.2) !important;
+    --text-primary: #ffffff !important;
+    --text-secondary: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', 'Manrope', Tahoma, Geneva, Verdana, sans-serif !important;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #16213e 100%) !important;
+    color: #ffffff !important;
+    min-height: 100vh;
+}
+
+/* Animated background */
+body::before {
+    content: '' !important;
+    position: fixed !important;
+    top: -50% !important;
+    left: -50% !important;
+    width: 200% !important;
+    height: 200% !important;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 127, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.08) 0%, transparent 50%) !important;
+    animation: gradientShift 15s ease infinite !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
+
+body::after {
+    display: none !important;
+}
+
+@keyframes gradientShift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(50px, 50px); }
+}
+
+/* ============================================
+   SIDEBAR - NEON STYLE
+   ============================================ */
+
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 50%, #0f0d2b 100%) !important;
+    border-right: 3px solid #00ffff !important;
+    box-shadow: inset -20px 0 40px rgba(0, 255, 255, 0.1), 
+                inset -5px 0 15px rgba(255, 0, 127, 0.1),
+                -10px 0 30px rgba(0, 255, 255, 0.2) !important;
+    z-index: 1000 !important;
+}
+
+.sidebar-brand {
+    background: linear-gradient(135deg, rgba(255, 0, 127, 0.12), rgba(0, 255, 255, 0.12)) !important;
+    border-bottom: 3px solid #00ffff !important;
+    padding: 1.5rem 1.25rem 1rem !important;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3) !important;
+}
+
+.sidebar-brand h5 { 
+    color: #ff007f !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.2rem !important;
+    letter-spacing: 1px !important;
+    text-shadow: 0 0 20px rgba(255, 0, 127, 0.8), 0 0 40px rgba(255, 0, 127, 0.4) !important;
+    font-size: 1.1rem !important;
+}
+
+.sidebar-brand small { 
+    color: #00ffff !important;
+    font-size: 0.7rem !important;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 30px rgba(0, 255, 255, 0.3) !important;
+    letter-spacing: 0.5px !important;
+}
+
+.sidebar-brand-name {
+    color: #ff007f !important;
+    text-shadow: 0 0 20px rgba(255, 0, 127, 0.8) !important;
+}
+
+.sidebar-brand-sub {
+    color: #00ffff !important;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.7) !important;
+}
+
+.sidebar-section-title {
+    color: #00ffff !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.6) !important;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3) !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.sidebar-link {
+    color: #a8d5ff !important;
+    text-decoration: none !important;
+    border-left: 3px solid transparent !important;
+    padding: 0.7rem 0.9rem !important;
+    margin: 0.25rem 0.5rem !important;
+    border-radius: 0.6rem !important;
+    font-size: 0.875rem !important;
+    transition: all 0.25s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.8rem !important;
+}
+
+.sidebar-link:hover { 
+    background: rgba(255, 0, 127, 0.25) !important;
+    color: #ff007f !important;
+    border-left: 3px solid #ff007f !important;
+    box-shadow: inset 5px 0 20px rgba(255, 0, 127, 0.25), 0 0 15px rgba(255, 0, 127, 0.4) !important;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.6) !important;
+}
+
+.sidebar-link.active { 
+    background: linear-gradient(90deg, rgba(255, 0, 127, 0.4), rgba(0, 255, 255, 0.15)) !important;
+    color: #ff007f !important;
+    border-left: 3px solid #ff007f !important;
+    box-shadow: inset 5px 0 25px rgba(255, 0, 127, 0.3), 0 0 20px rgba(255, 0, 127, 0.5) !important;
+    text-shadow: 0 0 12px rgba(255, 0, 127, 0.7) !important;
+}
+
+.sidebar-link i {
+    font-size: 1.1rem !important;
+    width: 1.2rem !important;
+    transition: all 0.25s ease !important;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5) !important;
+}
+
+.sidebar-link:hover i {
+    text-shadow: 0 0 12px rgba(255, 0, 127, 0.8) !important;
+    transform: translateX(3px) !important;
+}
+
+.sidebar-link.active i {
+    text-shadow: 0 0 15px rgba(255, 0, 127, 0.9) !important;
+}
+
+/* ============================================
+   TOPBAR - NEON STYLE
+   ============================================ */
+
+.topbar {
+    position: sticky !important;
+    top: 0 !important;
+    background: linear-gradient(90deg, rgba(10, 14, 39, 0.98), rgba(26, 31, 58, 0.95)) !important;
+    padding: 0 1.5rem !important;
+    border-bottom: 3px solid #00ffff !important;
+    height: 65px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    z-index: 100 !important;
+    backdrop-filter: blur(15px) !important;
+    box-shadow: 0 6px 30px rgba(0, 255, 255, 0.35),
+                inset 0 1px 0px rgba(0, 255, 255, 0.2),
+                0 0 40px rgba(255, 0, 127, 0.15) !important;
+}
+
+.topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+}
+
+.topbar-title {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.5px !important;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.4) !important;
+    margin: 0 !important;
+}
+
+.topbar-subtitle {
+    color: #00ffff !important;
+    font-size: 0.75rem !important;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.4) !important;
+}
+
+.topbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+}
+
+.topbar-user {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 8px 14px !important;
+    background: rgba(0, 255, 255, 0.12) !important;
+    border: 2px solid rgba(0, 255, 255, 0.4) !important;
+    border-radius: 10px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2) !important;
+}
+
+.topbar-user:hover {
+    background: rgba(0, 255, 255, 0.2) !important;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+}
+
+.topbar-avatar {
+    background: linear-gradient(135deg, #ff007f, #00ffff) !important;
+    color: #ffffff !important;
+    width: 42px !important;
+    height: 42px !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.5), 0 0 10px rgba(0, 255, 255, 0.5) !important;
+    border: 2px solid rgba(0, 255, 255, 0.6) !important;
+}
+
+.topbar-user-name {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+}
+
+.topbar-user-role {
+    color: #00ffff !important;
+    font-size: 0.7rem !important;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.4) !important;
+}
+
+.topbar-logout {
+    background: rgba(255, 0, 127, 0.15) !important;
+    border: 2px solid rgba(255, 0, 127, 0.5) !important;
+    color: #ff007f !important;
+    cursor: pointer !important;
+    font-size: 1.2rem !important;
+    transition: all 0.3s ease !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.2) !important;
+}
+
+.topbar-logout:hover {
+    color: #00ffff !important;
+    background: rgba(0, 255, 255, 0.2) !important;
+    border-color: rgba(0, 255, 255, 0.7) !important;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5) !important;
+}
+
+/* ============================================
+   CARDS & CONTAINERS
+   ============================================ */
+
+.card {
+    background: rgba(10, 14, 39, 0.8) !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.1) !important;
+    border-radius: 15px !important;
+    color: #ffffff !important;
+}
+
+.card:hover {
+    border-color: rgba(0, 255, 255, 0.4) !important;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.15) !important;
+}
+
+.card-header {
+    background: rgba(0, 255, 255, 0.05) !important;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: #00ffff !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.card-body {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.card-title {
+    color: #ffffff !important;
+}
+
+/* ============================================
+   FORMS & INPUTS
+   ============================================ */
+
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(10px) !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-control::placeholder, .form-select::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: #00ffff !important;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3) !important;
+    outline: none !important;
+    color: #ffffff !important;
+}
+
+.form-label {
+    color: rgba(0, 255, 255, 0.8) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.85rem !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid !important;
+    position: relative !important;
+    overflow: hidden !important;
+    color: #ffffff !important;
+}
+
+.btn::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+    transition: left 0.5s !important;
+    z-index: 1 !important;
+}
+
+.btn:hover::before {
+    left: 100% !important;
+}
+
+/* Primary Button - Neon Pink */
+.btn-primary {
+    background: linear-gradient(135deg, #ff007f, #ff4499) !important;
+    border-color: rgba(255, 0, 127, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3) !important;
+}
+
+.btn-primary:hover, .btn-primary:active {
+    background: linear-gradient(135deg, #ff1a8f, #ff5599) !important;
+    border-color: rgba(255, 0, 127, 0.8) !important;
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.5) !important;
+    transform: translateY(-2px) !important;
+    color: #ffffff !important;
+}
+
+/* Secondary Button - Neon Cyan */
+.btn-secondary {
+    background: rgba(0, 255, 255, 0.1) !important;
+    border-color: rgba(0, 255, 255, 0.3) !important;
+    color: rgba(0, 255, 255, 0.8) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1) !important;
+}
+
+.btn-secondary:hover, .btn-secondary:active {
+    background: rgba(0, 255, 255, 0.2) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    color: #00ffff !important;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Success Button - Neon Green */
+.btn-success {
+    background: linear-gradient(135deg, #00ff88, #00dd66) !important;
+    border-color: rgba(0, 255, 136, 0.5) !important;
+    color: #0a0e27 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3) !important;
+}
+
+.btn-success:hover, .btn-success:active {
+    background: linear-gradient(135deg, #1aff99, #1add77) !important;
+    border-color: rgba(0, 255, 136, 0.8) !important;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Danger Button - Neon Pink */
+.btn-danger {
+    background: linear-gradient(135deg, #ff0055, #dd0044) !important;
+    border-color: rgba(255, 0, 85, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.3) !important;
+}
+
+.btn-danger:hover, .btn-danger:active {
+    background: linear-gradient(135deg, #ff1a66, #ee0055) !important;
+    border-color: rgba(255, 0, 85, 0.8) !important;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.5) !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn-outline-secondary {
+    background: transparent !important;
+    border-color: rgba(0, 255, 255, 0.3) !important;
+    color: rgba(0, 255, 255, 0.8) !important;
+}
+
+.btn-outline-secondary:hover, .btn-outline-secondary:active {
+    background: rgba(0, 255, 255, 0.1) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    color: #00ffff !important;
+}
+
+/* ============================================
+   BADGES & LABELS
+   ============================================ */
+
+.badge {
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 0.8rem !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.5px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.badge-primary {
+    background: rgba(255, 0, 127, 0.3) !important;
+    color: #ff99c8 !important;
+    border: 1px solid rgba(255, 0, 127, 0.5) !important;
+}
+
+.badge-secondary {
+    background: rgba(0, 255, 255, 0.3) !important;
+    color: #99ffff !important;
+    border: 1px solid rgba(0, 255, 255, 0.5) !important;
+}
+
+.badge-success {
+    background: rgba(0, 255, 136, 0.3) !important;
+    color: #99ffdd !important;
+    border: 1px solid rgba(0, 255, 136, 0.5) !important;
+}
+
+.badge-danger {
+    background: rgba(255, 0, 85, 0.3) !important;
+    color: #ff99bb !important;
+    border: 1px solid rgba(255, 0, 85, 0.5) !important;
+}
+
+.badge-warning {
+    background: rgba(255, 200, 0, 0.3) !important;
+    color: #ffdd99 !important;
+    border: 1px solid rgba(255, 200, 0, 0.5) !important;
+}
+
+.badge-info {
+    background: rgba(0, 150, 255, 0.3) !important;
+    color: #99ddff !important;
+    border: 1px solid rgba(0, 150, 255, 0.5) !important;
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+
+.alert {
+    border-radius: 12px !important;
+    border: 2px solid !important;
+    backdrop-filter: blur(10px) !important;
+    background: rgba(10, 14, 39, 0.6) !important;
+    color: #ffffff !important;
+}
+
+.alert-danger {
+    border-color: rgba(255, 0, 127, 0.5) !important;
+    color: #ff99c8 !important;
+}
+
+.alert-success {
+    border-color: rgba(0, 255, 136, 0.5) !important;
+    color: #99ffdd !important;
+}
+
+.alert-warning {
+    border-color: rgba(255, 200, 0, 0.5) !important;
+    color: #ffdd99 !important;
+}
+
+.alert-info {
+    border-color: rgba(0, 255, 255, 0.5) !important;
+    color: #99ffff !important;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+
+/* NEON TABLE OVERRIDES - SUPER AGGRESSIVE */
+body .table {
+    color: #ffffff !important;
+    border-collapse: collapse !important;
+    background: rgba(10, 14, 39, 0.6) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1) !important;
+}
+
+.table-light,
+body .table-light {
+    background: rgba(10, 14, 39, 0.6) !important;
+    color: #ffffff !important;
+}
+
+.table-light tbody,
+body .table-light tbody {
+    background: rgba(10, 14, 39, 0.6) !important;
+}
+
+body .table thead {
+    background: linear-gradient(90deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 127, 0.05)) !important;
+}
+
+body .table thead th {
+    background: linear-gradient(90deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 127, 0.05)) !important;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;
+    border-top: none !important;
+    color: #00ffff !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 1rem 0.75rem !important;
+    text-align: left !important;
+}
+
+body .table tbody {
+    background: rgba(10, 14, 39, 0.4) !important;
+}
+
+body .table tbody tr {
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1) !important;
+    transition: all 0.3s ease !important;
+    background: rgba(10, 14, 39, 0.4) !important;
+}
+
+body .table tbody tr:hover {
+    background: rgba(0, 255, 255, 0.08) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1) !important;
+}
+
+body .table tbody td,
+body .table tbody th {
+    background: rgba(10, 14, 39, 0.4) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1) !important;
+    border-right: none !important;
+    border-left: none !important;
+    border-top: none !important;
+    padding: 0.75rem !important;
+    vertical-align: middle !important;
+}
+
+body .table td,
+body .table th {
+    border-color: rgba(0, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(0, 255, 255, 0.1) !important;
+    box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.15) !important;
+    border-left: 3px solid rgba(255, 0, 127, 0.5) !important;
+}
+
+/* FORM CONTROLS - NEON STYLE */
+body .form-control,
+body .form-select,
+body input[type="text"],
+body input[type="email"],
+body input[type="password"],
+body input[type="number"],
+body input[type="date"],
+body input[type="datetime-local"],
+body textarea,
+body select {
+    background: rgba(10, 14, 39, 0.7) !important;
+    border: 2px solid rgba(0, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.05) !important;
+    transition: all 0.3s ease !important;
+}
+
+body .form-control:focus,
+body .form-select:focus,
+body input:focus,
+body textarea:focus,
+body select:focus {
+    background: rgba(10, 14, 39, 0.8) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.1) !important;
+}
+
+body .form-control::placeholder,
+body textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+body .form-select option {
+    background: #1a0f2e !important;
+    color: #ffffff !important;
+}
+
+body .input-group .form-control,
+body .input-group .form-select {
+    border-right-color: rgba(0, 255, 255, 0.3) !important;
+}
+
+/* BOOTSTRAP COLOR OVERRIDES - NEON THEME */
+body .bg-light,
+body .bg-light * {
+    background: rgba(10, 14, 39, 0.6) !important;
+    color: #ffffff !important;
+}
+
+body .card {
+    background: rgba(26, 31, 58, 0.6) !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+body .card-header {
+    background: rgba(0, 255, 255, 0.08) !important;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+body .card-body {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body .text-light {
+    color: #ffffff !important;
+}
+
+body .text-dark {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+body .bg-dark,
+body .bg-dark * {
+    background: rgba(10, 14, 39, 0.8) !important;
+    color: #ffffff !important;
+}
+
+body .nav-tabs {
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important;
+}
+
+body .nav-tabs .nav-link {
+    color: rgba(255, 255, 255, 0.6) !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+}
+
+body .nav-tabs .nav-link:hover {
+    border-bottom-color: rgba(0, 255, 255, 0.4) !important;
+    color: #00ffff !important;
+}
+
+body .nav-tabs .nav-link.active {
+    background: transparent !important;
+    border-bottom-color: #00ffff !important;
+    color: #00ffff !important;
+}
+
+body .badge {
+    background: linear-gradient(135deg, rgba(255, 0, 127, 0.8), rgba(0, 255, 255, 0.8)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4) !important;
+}
+
+body .badge-gray {
+    background: rgba(100, 120, 150, 0.7) !important;
+    color: #ffffff !important;
+}
+
+body .badge-green {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.8), rgba(0, 200, 100, 0.8)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4) !important;
+}
+
+body .badge-red {
+    background: linear-gradient(135deg, rgba(255, 50, 50, 0.8), rgba(200, 0, 0, 0.8)) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 15px rgba(255, 50, 50, 0.4) !important;
+}
+
+body .shadow-sm {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.15) !important;
+}
+
+body .border-0 {
+    border: none !important;
+}
+
+.table tbody td {
+    vertical-align: middle !important;
+    padding: 0.9rem 0.75rem !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.table-striped tbody tr:nth-child(odd) {
+    background: rgba(10, 14, 39, 0.5) !important;
+}
+
+.table-striped tbody tr:nth-child(even) {
+    background: rgba(10, 14, 39, 0.3) !important;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.pagination {
+    gap: 0.5rem !important;
+}
+
+.page-link {
+    background: transparent !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: rgba(0, 255, 255, 0.6) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.page-link:hover {
+    background: rgba(0, 255, 255, 0.1) !important;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    color: #00ffff !important;
+}
+
+.page-item.active .page-link {
+    background: linear-gradient(135deg, #ff007f, #00ffff) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal-content {
+    background: rgba(10, 14, 39, 0.9) !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 0 40px rgba(255, 0, 127, 0.2) !important;
+}
+
+.modal-header {
+    background: rgba(0, 255, 255, 0.05) !important;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important;
+    color: #00ffff !important;
+}
+
+.modal-title {
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #00ffff !important;
+}
+
+.btn-close {
+    filter: invert(1) !important;
+}
+
+/* ============================================
+   TEXT UTILITIES
+   ============================================ */
+
+.text-muted, .text-secondary {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.text-dark {
+    color: #ffffff !important;
+}
+
+.text-neon-primary {
+    color: #ff007f !important;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.3) !important;
+}
+
+.text-neon-secondary {
+    color: #00ffff !important;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.3) !important;
+}
+
+.text-neon-success {
+    color: #00ff88 !important;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3) !important;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.glow-pink {
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3) !important;
+}
+
+.glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3) !important;
+}
+
+.glow-green {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3) !important;
+}
+
+/* ============================================
+   STAT CARDS
+   ============================================ */
+
+.stat-card {
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    color: #ffffff !important;
+    background: rgba(20, 14, 50, 0.6) !important;
+    border: 2px solid rgba(0, 255, 255, 0.2) !important;
+    transition: all 0.3s ease !important;
+}
+
+.stat-card:hover {
+    border-color: rgba(0, 255, 255, 0.4) !important;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.15) !important;
+}
+
+.stat-card h3, .stat-card h4, .stat-card h5 {
+    color: #ffffff !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px !important;
+    }
+    
+    .card {
+        border-radius: 12px !important;
+    }
+    
+    .btn {
+        font-size: 0.85rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        transform: translateX(-100%) !important;
+    }
+    
+    .card {
+        margin-bottom: 1rem !important;
+    }
+}

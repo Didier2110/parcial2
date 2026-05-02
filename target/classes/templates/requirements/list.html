@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisitos | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+    </style>
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; }
+    </style>
+    </head>
+<body>
+<div class="app-shell">
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div><div class="sidebar-brand-name">SIGPROD</div><div class="sidebar-brand-sub">TechSoft Solutions</div></div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a th:href="@{/projects}" class="sidebar-link"><i class="bi bi-folder2-open"></i> Proyectos</a>
+        <div sec:authorize="hasAnyRole('ADMIN','PRODUCT_OWNER','PROJECT_MANAGER')">
+            <div class="sidebar-section-label">Producto</div>
+            <a th:href="@{/stories}" class="sidebar-link"><i class="bi bi-journal-bookmark"></i> Historias de Usuario</a>
+        </div>
+        <div class="sidebar-section-label">Análisis</div>
+        <a th:href="@{/requirements}" class="sidebar-link active"><i class="bi bi-clipboard-check"></i> Requisitos</a>
+        <div sec:authorize="hasAnyRole('ADMIN','PROJECT_MANAGER','FRONTEND_DEV','BACKEND_DEV','QA_ENGINEER','DEVOPS_ENGINEER')">
+            <div class="sidebar-section-label">Desarrollo</div>
+            <a th:href="@{/tasks}" class="sidebar-link"><i class="bi bi-kanban"></i> Tablero de Tareas</a>
+        </div>
+        <div sec:authorize="hasRole('ADMIN')">
+            <div class="sidebar-section-label">Administración</div>
+            <a th:href="@{/admin}" class="sidebar-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
+            <a th:href="@{/admin/users}" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
+            <a th:href="@{/admin/audit}" class="sidebar-link"><i class="bi bi-shield-check"></i> Auditoría</a>
+        </div>
+    </div>
+</nav>
+<div class="main-content">
+    <div class="topbar">
+        <div>
+            <div class="topbar-title"><i class="bi bi-clipboard-check"></i> Requisitos (SRS)</div>
+            <div class="topbar-subtitle">Gestión de requisitos del sistema</div>
+        </div>
+        <div class="topbar-right">
+            <span style="font-size:.78rem;color:var(--text-secondary);" sec:authentication="name">usuario</span>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="topbar-logout" title="Salir"><i class="bi bi-box-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div th:if="${successMsg}" class="alert alert-success alert-dismissible fade show">
+            <span th:text="${successMsg}"></span><button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-3">
+            <div class="card-body py-2">
+                <form th:action="@{/requirements}" method="get" class="d-flex flex-wrap gap-2 align-items-center">
+                    <select name="proyectoId" class="form-select form-select-sm" style="width:auto;">
+                        <option value="">Todos los proyectos</option>
+                        <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.nombre}"
+                                th:selected="${p.id == selectedProyectoId}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-filter me-1"></i>Filtrar</button>
+                    <div class="ms-auto">
+                        <a th:href="@{/requirements/new}" class="btn btn-primary btn-sm"
+                           sec:authorize="hasAnyRole('ADMIN','ANALYST','PROJECT_MANAGER')">
+                            <i class="bi bi-plus me-1"></i>Nuevo Requisito
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Requirements Table -->
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-semibold">
+                    Requisitos Registrados
+                    <span class="badge bg-primary ms-2" th:text="${requirements?.size() ?: 0}">0</span>
+                </span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="background: rgba(10, 14, 39, 0.6) !important;">
+                        <thead style="background: linear-gradient(90deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 127, 0.05)) !important;">
+                            <tr>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Código</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Nombre</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Tipo</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Módulo</th>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Prioridad</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Estado</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Versión</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody style="background: rgba(10, 14, 39, 0.4) !important;">
+                            <tr th:each="r : ${requirements}">
+                                <td><span class="badge badge-gray" th:text="${r.codigo}">REQ-001</span></td>
+                                <td>
+                                    <div class="fw-semibold small" th:text="${r.nombre}">Nombre</div>
+                                    <small class="text-muted" th:text="${r.descripcion?.length() > 80 ? #strings.substring(r.descripcion, 0, 80) + '...' : r.descripcion}">Descripción</small>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="${r.tipo?.name() == 'FUNCIONAL' ? 'badge-blue' : 'badge-yellow'}"
+                                          th:text="${r.tipo?.displayName}">Tipo</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-purple" th:if="${r.modulo != null}" th:text="${r.modulo?.displayName}">Módulo</span>
+                                    <small class="text-muted" th:if="${r.modulo == null}">Sin módulo</small>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="${r.prioridad?.name() == 'CRITICA' ? 'badge-red' : (r.prioridad?.name() == 'ALTA' ? 'badge-orange' : 'badge-gray')}"
+                                          th:text="${r.prioridad?.displayName}">Prioridad</span>
+                                </td>
+                                <td>
+                                    <span class="badge" th:classappend="${r.estado?.name() == 'APROBADO' ? 'badge-green' : (r.estado?.name() == 'RECHAZADO' ? 'badge-red' : (r.estado?.name() == 'EN_REVISION' ? 'badge-blue' : 'badge-gray'))}"
+                                          th:text="${r.estado?.displayName}">Estado</span>
+                                </td>
+                                <td><small class="text-muted">v<span th:text="${r.version}">1</span></small></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a th:href="@{/requirements/{id}/edit(id=${r.id})}" class="btn btn-outline-primary btn-sm"
+                                           sec:authorize="hasAnyRole('ADMIN','ANALYST','PROJECT_MANAGER')">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form th:action="@{/requirements/{id}/delete(id=${r.id})}" method="post"
+                                              sec:authorize="hasAnyRole('ADMIN','ANALYST')"
+                                              onsubmit="return confirm('¿Eliminar este requisito?')">
+                                            <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${requirements == null or #lists.isEmpty(requirements)}">
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    <i class="bi bi-clipboard" style="font-size:2rem;"></i>
+                                    <p class="mt-2 mb-0">No hay requisitos registrados</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+

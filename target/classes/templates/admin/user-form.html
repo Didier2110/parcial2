@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Usuario | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+    </style>
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; }
+    </style>
+    </head>
+<body>
+<div class="app-shell">
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div><div class="sidebar-brand-name">SIGPROD</div><div class="sidebar-brand-sub">TechSoft Solutions</div></div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <div class="sidebar-section-label">Administración</div>
+        <a th:href="@{/admin}" class="sidebar-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
+        <a th:href="@{/admin/users}" class="sidebar-link"><i class="bi bi-people"></i> Usuarios</a>
+        <a th:href="@{/admin/users/new}" class="sidebar-link active"><i class="bi bi-person-plus"></i> Nuevo Usuario</a>
+        <a th:href="@{/admin/audit}" class="sidebar-link"><i class="bi bi-shield-check"></i> Auditoría</a>
+    </div>
+</nav>
+<div class="main-content">
+    <div class="topbar">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a th:href="@{/admin/users}" class="text-decoration-none">Usuarios</a></li>
+                <li class="breadcrumb-item active" th:text="${editMode ? 'Editar Usuario' : 'Nuevo Usuario'}">Formulario</li>
+            </ol>
+        </nav>
+        <div class="topbar-right">
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="topbar-logout" title="Salir"><i class="bi bi-box-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-gear me-2 text-primary"></i>
+                            <span th:text="${editMode ? 'Editar Usuario' : 'Crear Nuevo Usuario'}">Usuario</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${editMode ? '/admin/users/' + userId + '/edit' : '/admin/users/new'}"
+                              th:object="${userDto}" method="post" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nombre *</label>
+                                    <input type="text" th:field="*{nombre}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                                           placeholder="Ej: Laura">
+                                    <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Apellido *</label>
+                                    <input type="text" th:field="*{apellido}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('apellido')} ? 'is-invalid'"
+                                           placeholder="Ej: García">
+                                    <div class="invalid-feedback" th:errors="*{apellido}"></div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Correo Electrónico *</label>
+                                    <input type="email" th:field="*{correo}" class="form-control"
+                                           th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'"
+                                           placeholder="usuario@techsoft.com">
+                                    <div class="invalid-feedback" th:errors="*{correo}"></div>
+                                </div>
+                                
+                                <!-- Campos de contraseña -->
+                                <div th:if="${editMode}" class="col-12">
+                                    <div class="alert alert-info d-flex align-items-center" style="font-size:.82rem;">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        <span>Deja estos campos vacíos si no deseas cambiar la contraseña</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <span th:text="${editMode ? 'Nueva Contraseña' : 'Contraseña *'}">Contraseña</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" th:field="*{password}" 
+                                               class="form-control"
+                                               th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                                               th:placeholder="${editMode ? 'Dejar vacío para no cambiar' : 'Mínimo 6 caracteres'}"
+                                               id="passwordInput">
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" 
+                                                style="border-left: 0;">
+                                            <i class="bi bi-eye" id="eyeIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback d-block" th:errors="*{password}"></div>
+                                    <small class="form-text text-muted" th:if="${!editMode}">Mínimo 6 caracteres</small>
+                                </div>
+                                <div class="col-md-6" th:if="${editMode}">
+                                    <label class="form-label fw-semibold">Confirmar Nueva Contraseña</label>
+                                    <div class="input-group">
+                                        <input type="password" name="confirmPassword" 
+                                               class="form-control"
+                                               placeholder="Confirmar contraseña"
+                                               id="confirmPasswordInput">
+                                        <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword"
+                                                style="border-left: 0;">
+                                            <i class="bi bi-eye" id="eyeIconConfirm"></i>
+                                        </button>
+                                    </div>
+                                    <small class="form-text text-danger d-none" id="passwordMismatch">
+                                        <i class="bi bi-exclamation-circle"></i> Las contraseñas no coinciden
+                                    </small>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Teléfono</label>
+                                    <input type="text" th:field="*{telefono}" class="form-control" placeholder="3001234567">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Rol *</label>
+                                    <select th:field="*{rol}" class="form-select"
+                                            th:classappend="${#fields.hasErrors('rol')} ? 'is-invalid'">
+                                        <option value="">-- Seleccionar rol --</option>
+                                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r.displayName}"></option>
+                                    </select>
+                                    <div class="invalid-feedback" th:errors="*{rol}"></div>
+                                </div>
+                                <div class="col-12 d-flex gap-2 justify-content-end">
+                                    <a th:href="@{/admin/users}" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Cancelar</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save me-1"></i>
+                                        <span th:text="${editMode ? 'Guardar Cambios' : 'Crear Usuario'}">Guardar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Toggle password visibility
+    document.getElementById('togglePassword')?.addEventListener('click', function() {
+        const passwordInput = document.getElementById('passwordInput');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        eyeIcon.classList.toggle('bi-eye');
+        eyeIcon.classList.toggle('bi-eye-slash');
+    });
+
+    document.getElementById('toggleConfirmPassword')?.addEventListener('click', function() {
+        const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+        const eyeIconConfirm = document.getElementById('eyeIconConfirm');
+        const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirmPasswordInput.setAttribute('type', type);
+        eyeIconConfirm.classList.toggle('bi-eye');
+        eyeIconConfirm.classList.toggle('bi-eye-slash');
+    });
+
+    // Validate password match in edit mode
+    const passwordInput = document.getElementById('passwordInput');
+    const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+    const passwordMismatch = document.getElementById('passwordMismatch');
+    const form = document.querySelector('form');
+
+    if (confirmPasswordInput) {
+        [passwordInput, confirmPasswordInput].forEach(input => {
+            input?.addEventListener('input', function() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                
+                if (password || confirmPassword) {
+                    if (password !== confirmPassword) {
+                        confirmPasswordInput.classList.add('is-invalid');
+                        passwordMismatch.classList.remove('d-none');
+                    } else {
+                        confirmPasswordInput.classList.remove('is-invalid');
+                        passwordMismatch.classList.add('d-none');
+                    }
+                } else {
+                    confirmPasswordInput.classList.remove('is-invalid');
+                    passwordMismatch.classList.add('d-none');
+                }
+            });
+        });
+
+        // Validate on form submit
+        form?.addEventListener('submit', function(e) {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            if ((password || confirmPassword) && password !== confirmPassword) {
+                e.preventDefault();
+                confirmPasswordInput.classList.add('is-invalid');
+                passwordMismatch.classList.remove('d-none');
+                confirmPasswordInput.focus();
+            }
+        });
+    }
+</script>
+</body>
+</html>
+
+
+
+

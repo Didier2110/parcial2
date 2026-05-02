@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios | SIGPROD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/sigprod.css}">
+    <link rel="stylesheet" th:href="@{/css/neon-theme.css}">
+    <style>
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; border-left: 3px solid #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+    </style>
+    <style>
+        body { background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 100%) !important; color: #ffffff !important; }
+        .sidebar { background: linear-gradient(180deg, #0a0e27 0%, #1a0f2e 100%) !important; border-right: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand { border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .sidebar-brand-name { color: #ff007f !important; font-weight: 700 !important; }
+        .sidebar-brand-sub { color: #00ffff !important; }
+        .sidebar-link { color: #a8d5ff !important; }
+        .sidebar-link:hover { background: rgba(255, 0, 127, 0.15) !important; color: #ff007f !important; }
+        .sidebar-link.active { background: rgba(255, 0, 127, 0.25) !important; color: #ff007f !important; }
+        .sidebar-section-label { color: #00ffff !important; text-transform: uppercase !important; font-weight: 700 !important; }
+        .topbar { background: rgba(10, 14, 39, 0.85) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; }
+        .topbar-title { color: #ffffff !important; font-weight: 700 !important; }
+        .topbar-subtitle { color: #a8d5ff !important; }
+        .card { background: rgba(26, 31, 58, 0.6) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .card-header { background: rgba(0, 255, 255, 0.05) !important; border-bottom: 2px solid rgba(0, 255, 255, 0.2) !important; color: #00ffff !important; }
+        .alert { background: rgba(255, 255, 255, 0.05) !important; border: 2px solid rgba(0, 255, 255, 0.2) !important; color: #ffffff !important; }
+        .badge { background: linear-gradient(135deg, #ff007f, #00ffff) !important; }
+        .btn-primary { background: linear-gradient(135deg, #ff007f, #ff4499) !important; border: 2px solid rgba(255, 0, 127, 0.5) !important; }
+        .table thead th { background: rgba(0, 255, 255, 0.05) !important; color: #00ffff !important; }
+    </style>
+    </head>
+<body>
+<div class="app-shell">
+<nav class="sidebar">
+    <div class="sidebar-brand">
+        <a class="sidebar-brand-logo" th:href="@{/dashboard}">
+            <div class="sidebar-brand-icon"><i class="bi bi-diagram-3-fill"></i></div>
+            <div><div class="sidebar-brand-name">SIGPROD</div><div class="sidebar-brand-sub">TechSoft Solutions</div></div>
+        </a>
+    </div>
+    <div class="sidebar-nav">
+        <div class="sidebar-section-label">Principal</div>
+        <a th:href="@{/dashboard}" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a th:href="@{/projects}" class="sidebar-link"><i class="bi bi-folder2-open"></i> Proyectos</a>
+        <div class="sidebar-section-label">Desarrollo</div>
+        <a th:href="@{/tasks}" class="sidebar-link"><i class="bi bi-kanban"></i> Tablero de Tareas</a>
+        <div class="sidebar-section-label">Administración</div>
+        <a th:href="@{/admin}" class="sidebar-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
+        <a th:href="@{/admin/users}" class="sidebar-link active"><i class="bi bi-people"></i> Usuarios</a>
+        <a th:href="@{/admin/users/new}" class="sidebar-link"><i class="bi bi-person-plus"></i> Nuevo Usuario</a>
+        <a th:href="@{/admin/audit}" class="sidebar-link"><i class="bi bi-shield-check"></i> Auditoría</a>
+    </div>
+</nav>
+<div class="main-content">
+    <div class="topbar">
+        <div>
+            <div class="topbar-title"><i class="bi bi-people"></i> Gestión de Usuarios</div>
+            <div class="topbar-subtitle">Administra cuentas y permisos</div>
+        </div>
+        <div class="topbar-right">
+            <a th:href="@{/admin/users/new}" class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Nuevo Usuario</a>
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="topbar-logout" title="Salir"><i class="bi bi-box-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div th:if="${successMsg}" class="alert alert-success alert-dismissible fade show">
+            <span th:text="${successMsg}"></span><button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-semibold">
+                    Todos los Usuarios
+                    <span class="badge bg-primary ms-2" th:text="${users != null ? #lists.size(users) : 0}">0</span>
+                </span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="background: rgba(10, 14, 39, 0.6) !important;">
+                        <thead style="background: linear-gradient(90deg, rgba(0, 255, 255, 0.15), rgba(255, 0, 127, 0.05)) !important;">
+                            <tr>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Usuario</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Correo</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Rol</th>
+                                <th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Teléfono</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Estado</th><th style="color: #00ffff !important; border-bottom: 2px solid rgba(0, 255, 255, 0.4) !important;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody style="background: rgba(10, 14, 39, 0.4) !important;">
+                            <tr th:each="u : ${users}">
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar" th:text="${#strings.substring(u.nombre, 0, 1)}">U</div>
+                                        <div>
+                                            <div class="fw-semibold small" th:text="${u.nombreCompleto}">Nombre</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="small" th:text="${u.correo}">correo@email.com</td>
+                                <td>
+                                    <span class="badge badge-gray" th:text="${u.rol.displayName}">Rol</span>
+                                </td>
+                                <td class="small" th:text="${u.telefono != null and !u.telefono.isBlank() ? u.telefono : '-'}">--</td>
+                                <td>
+                                    <span th:if="${u.activo}" class="badge badge-green">Activo</span>
+                                    <span th:unless="${u.activo}" class="badge badge-red">Inactivo</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a th:href="@{/admin/users/{id}/edit(id=${u.id})}" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form th:action="@{/admin/users/{id}/toggle(id=${u.id})}" method="post">
+                                            <button class="btn btn-sm" title="Activar/Desactivar"
+                                                    th:classappend="${u.activo ? 'btn-outline-warning' : 'btn-outline-success'}">
+                                                <i th:classappend="${u.activo ? 'bi bi-person-dash' : 'bi bi-person-check'}"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${users == null or #lists.isEmpty(users)}">
+                                <td colspan="6" class="text-center text-muted py-4">No hay usuarios registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
